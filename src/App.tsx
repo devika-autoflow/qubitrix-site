@@ -38,7 +38,8 @@ function ScrollManager() {
   return null;
 }
 
-/** DockNav and the Ask Qubi console are site chrome — hidden on standalone/transactional pages. */
+/** DockNav, the Ask Qubi console and the consent banner are site chrome — hidden on standalone/transactional pages
+ *  (on /unsubscribe the banner covered the Confirm button on phones; that page stores nothing). */
 function GlobalChrome() {
   const { pathname } = useLocation();
   if (pathname === "/unsubscribe") return null;
@@ -46,6 +47,7 @@ function GlobalChrome() {
     <>
       <DockNav />
       <ConsoleLauncher />
+      <ConsentBanner />
     </>
   );
 }
@@ -84,7 +86,6 @@ export default function App() {
         </Routes>
       </Suspense>
       <GlobalChrome />
-      <ConsentBanner />
     </BrowserRouter>
   );
 }
