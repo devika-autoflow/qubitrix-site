@@ -93,15 +93,20 @@ export default function Unsubscribe() {
             Press the button below and we'll stop emailing you. If you opened this
             by mistake, just close the page and nothing changes.
           </p>
-          <Button
+          {/* Solid volt fill on purpose: the outlined primary button vanished
+              into the black page (user feedback). */}
+          <button
             type="button"
-            variant="primary"
-            className="mt-8"
             onClick={confirm}
             disabled={state === "sending"}
+            className="mt-8 inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-plasma)] disabled:opacity-60"
+            style={{
+              background: "var(--color-volt)",
+              boxShadow: "0 0 28px color-mix(in srgb, var(--color-volt) 45%, transparent)",
+            }}
           >
             {state === "sending" ? "Unsubscribing..." : "Confirm unsubscribe"}
-          </Button>
+          </button>
           {state === "error" && (
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-plasma-tint" role="alert">
               Something went wrong. Please try again, or email info@qubitrixai.com.
