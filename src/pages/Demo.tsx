@@ -48,8 +48,8 @@ export default function Demo() {
         mode: "fullscreen",
         showWelcomeScreen: false,
         initialMessages: [
-          "Hi! I'm a demo of the AI assistant Qubitrix builds for real estate agencies.",
-          "Try messaging me like a lead would, ask about a property, and I'll walk you through it.",
+          "Hi! I'm Riya from Westside Homes. Looking for a home in West Pune?",
+          "Tell me the area, budget and BHK, and I'll show you the best options and book a site visit.",
         ],
         i18n: {
           en: {
@@ -57,7 +57,7 @@ export default function Demo() {
             subtitle: "",
             footer: "",
             getStarted: "New conversation",
-            inputPlaceholder: "Try: 'Hi, I'm looking to buy a property'",
+            inputPlaceholder: "Try: 'Hi, I'm looking for a 2BHK in Baner'",
             closeButtonTooltip: "Close",
           },
         },
@@ -76,7 +76,7 @@ export default function Demo() {
       <main id="main" className="mx-auto min-h-screen max-w-3xl px-5 pb-24 pt-32 sm:px-8">
         <SectionHeading
           kicker="Live demo"
-          heading="Try our real estate AI agent."
+          heading="Try our real estate assistant."
           sub="This is the same kind of system Qubitrix builds for real estate agencies — instant, always-on lead response instead of a claim in an email. Ask about a property and see how it responds."
         />
 
