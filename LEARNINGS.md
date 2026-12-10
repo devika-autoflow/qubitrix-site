@@ -48,3 +48,8 @@ Error/fix log for this repo. Read before re-diagnosing something that smells fam
 **Cause:** `Demo.tsx` deliberately loads `@n8n/chat` from `cdn.jsdelivr.net` rather than npm (the file header explains: installing it pulled a native dependency, isolated-vm, that broke the build). The widget pulls a script, a stylesheet and several lazy `.mjs` chunks, and talks to the n8n host over both HTTPS and WebSocket.
 **Fix:** `cdn.jsdelivr.net` added to `script-src`, `style-src`, `img-src`, `font-src` and `connect-src`, and `wss://n8n.devikarajnr.fyi` added to `connect-src`. Verified: 5 jsDelivr resources load, widget mounts, zero violations.
 **Avoid next time:** If `@n8n/chat` is ever bundled locally, drop jsDelivr from `script-src`/`style-src` — it is the only third-party code origin on the site.
+
+## /demo chat jumped the page on every message (2026-12-10)
+**Symptom:** after each send the page scrolled so the reply sat under the floating nav; the chat header vanished.
+**Cause:** in `src/pages/Demo.tsx` the rule `.demo-chat-embed { height: 100% }` beat the `h-[560px]` class, so the box grew with content; and the n8n widget calls `scrollIntoView({ block: "start" })` on each message, which scrolls the whole window.
+**Fix:** `.demo-chat-embed { height: 560px !important; overflow: clip }`, `.chat-body` as the only scroller, and a scoped `Element.prototype.scrollIntoView` override (restored on unmount) that scrolls only `.chat-body`. Test: Playwright with `channel: 'msedge'` (bundled Chromium isn't installed on I:), send 3 messages, `.demo-chat-embed` top must not move.
