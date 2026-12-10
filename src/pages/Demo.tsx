@@ -26,6 +26,20 @@ export default function Demo() {
       document.head.appendChild(link);
     }
 
+    // The widget calls scrollIntoView({ block: "start" }) on every new message,
+    // which scrolls the whole page and parks the reply under the floating nav.
+    // Inside this embed, scroll only the chat's own message list instead.
+    const nativeScrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element, arg?: boolean | ScrollIntoViewOptions) {
+      const box = containerRef.current;
+      const body = box?.contains(this) ? box.querySelector<HTMLElement>(".chat-body") : null;
+      if (body) {
+        body.scrollTo({ top: body.scrollHeight, behavior: "smooth" });
+        return;
+      }
+      return nativeScrollIntoView.call(this, arg);
+    };
+
     import(/* @vite-ignore */ CHAT_JS).then((mod) => {
       if (cancelled || !containerRef.current) return;
       mod.createChat({
@@ -52,6 +66,7 @@ export default function Demo() {
 
     return () => {
       cancelled = true;
+      Element.prototype.scrollIntoView = nativeScrollIntoView;
     };
   }, []);
 
@@ -126,6 +141,21 @@ export default function Demo() {
           width: 100%;
           border-radius: 1rem;
           background: #16161d !important;
+        }
+        /* Keep header + input fixed and let only the message list scroll,
+           so the 560px box never clips the header off the top. */
+        .demo-chat-embed { overflow: clip; height: 560px !important; }
+        .demo-chat-embed .chat-layout {
+          height: 100% !important;
+          overflow: hidden !important;
+        }
+        .demo-chat-embed .chat-header,
+        .demo-chat-embed .chat-footer { flex-shrink: 0; }
+        .demo-chat-embed .chat-body {
+          flex: 1 1 auto;
+          min-height: 0 !important;
+          overflow-y: auto !important;
+          overscroll-behavior: contain;
         }
         .demo-chat-embed [class*="chat-message-from-user"] {
           background: #7c6bff !important;
